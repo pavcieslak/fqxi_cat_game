@@ -4,7 +4,8 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
     <title>Maxwell's Cat</title>
-    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tailwind classes pre-built into a static file (was the cdn.tailwindcss.com runtime compiler). Rebuild: see docs/performance.md -->
+    <link rel="stylesheet" href="/fqxi/styles/tailwind.css">
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Poppins:wght@400;600&family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet">
     <style>
       body {
@@ -16,6 +17,7 @@
     <script src="/fqxi/level-access.js" data-unlock-all-levels="true"></script>
     <!-- DEV ONLY: Force Win / Force Lose buttons. Set data-enabled="false" to hide them. -->
     <script src="/fqxi/dev-tools.js" data-enabled="true"></script>
+    <script src="/fqxi/perf/baked-shadows.js"></script>
     <script type="module" crossorigin src="/fqxi/app.js"></script>
     <script src="/fqxi/tooltip-unifier.js" defer></script>
     <link rel="stylesheet" href="/fqxi/index.css">
