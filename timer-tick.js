@@ -2,6 +2,7 @@
 // Starts together with the red "time running out" effect (.clock-timer.danger) and
 // plays once per second, alternating "tick" and "tock". It follows the countdown
 // itself, so it stops on win, lose, pause (instructions) and restart.
+// It follows the music button: when music is off, the tick is silent too.
 // The sound is synthesized with WebAudio, so there is no audio file to load.
 // To turn it off, set data-enabled="false" on the <script> tag in index.html.
 (function () {
@@ -55,6 +56,8 @@
     lastValue = value;
     if (!counting || value <= 0 || !clock.classList.contains("danger")) { tickCount = 0; return; }
     if (window.__fqxiDev && window.__fqxiDev.state !== "PLAYING") return;
+    if (!document.querySelector(".btn-music.active")) { tickCount++; return; } // music off
+
     playTick(tickCount++ % 2 === 0);
   }, 100);
 })();
