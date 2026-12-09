@@ -195,3 +195,27 @@
 .control-tooltip {
   display: none;
 }
+
+/* ---------- Time running out (30 s or less): Figma "09 · Gameplay — Time running out" ---------- */
+
+/* Red glow around the clock. */
+.clock-timer.danger {
+  filter: drop-shadow(0 0 11px rgba(240, 69, 69, 0.7));
+}
+
+/* Red vignette around the edges of the screen, above the board and below the HUD buttons. */
+div:has(> .scene-background):has(.clock-timer.danger)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  background: radial-gradient(closest-side ellipse at center,
+    rgba(240, 69, 69, 0) 60%, rgba(240, 69, 69, 0.35) 100%);
+  animation: danger-vignette-in .6s ease-out both;
+}
+
+@keyframes danger-vignette-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
