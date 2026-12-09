@@ -30,8 +30,16 @@
 </template>
 
 <template id="popup-lose">
-  <div class="modern-popup-body">
-    <img class="modern-popup-bg" src="/fqxi/assets/static/end_splash_looser.png" alt="Game Over" />
+  <!-- Same 800x541 layout as the win splash: white border, title, art, footer with logo + share. -->
+  <div class="modern-popup-body popup-composed">
+    <div class="popup-art">
+      <img class="popup-art-img" src="/fqxi/assets/static/end_splash_looser.png" alt="Game Over" />
+    </div>
+    <div class="popup-footer"></div>
+    <div class="popup-share-pill"></div>
+    <img class="popup-footer-logo" src="/fqxi/assets/static/end_splash_footer_logo.png" alt="Foundational Questions Institute" />
+    <span class="popup-share-title">Share with friends on Social Media:</span>
+    <h2 class="popup-title">Try again!</h2>
     <div class="modern-overlay-buttons">
       <button class="btn-modern-overlay" data-action="restart">Restart</button>
       <button class="btn-modern-overlay" data-action="menu">Menu</button>

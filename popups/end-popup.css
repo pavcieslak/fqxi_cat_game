@@ -1,49 +1,98 @@
-/* End-game (win / lose) popup. Tweak the variables, or restyle freely. */
+/* End-game (win / lose) popup. Tweak the variables, or restyle freely.
+   Matches the Figma "Result Popup" component (800x541). Sizes use cqw (1cqw = 1% of
+   the popup width), so at 800px wide 1cqw = 8px and everything scales with the popup. */
+.popup-overlay:has(> .modern-popup) {
+  background-color: rgba(5, 10, 26, 0.6);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+}
+
 .modern-popup {
   --popup-max-width: 800px;
   --popup-radius: 1rem;
   --btn-bg: #764c8d;
   --btn-bg-hover: #633f78;
   --btn-color: #fff;
-  --buttons-left: 8%;
-  --buttons-gap: 1rem;
-  --share-right: 3%;
-  --share-bottom: 2%;
+  --title-color: #753b75;
+  --ink: #1f1f1f;
 
   background-color: #fff;
   border-radius: var(--popup-radius);
   overflow: hidden;
   max-width: var(--popup-max-width);
   width: 100%;
-  box-shadow: 0 25px 50px -12px #0006;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.45);
 }
 
-.modern-popup-body { position: relative; width: 100%; background-color: #e5e5e5; }
+.modern-popup-body {
+  position: relative;
+  width: 100%;
+  background-color: #e6e6e6;
+  container-type: inline-size;
+}
 .modern-popup-bg { display: block; width: 100%; height: auto; object-fit: cover; }
 
+/* Buttons: 64px from the left, 186px from the top (same spot on win and lose). */
 .modern-overlay-buttons {
-  position: absolute; top: 50%; left: var(--buttons-left); transform: translateY(-50%);
-  display: flex; flex-direction: column; gap: var(--buttons-gap); z-index: 2;
+  position: absolute; top: 23.25cqw; left: 8cqw; transform: none;
+  display: flex; flex-direction: column; gap: 2cqw; z-index: 2;
 }
 
 .btn-modern-overlay {
   background-color: var(--btn-bg); color: var(--btn-color);
-  font-family: Poppins, sans-serif; font-size: 1.5rem;
-  padding: .75rem 1.5rem; min-width: 220px; min-height: 48px;
+  font-family: Poppins, sans-serif; font-weight: 400; font-size: 3cqw; line-height: 1;
+  padding: 1.5cqw 3cqw; min-width: 27.5cqw; min-height: 6cqw;
+  display: block; box-sizing: border-box;
   border: none; border-radius: 2px; cursor: pointer; text-align: center;
-  box-shadow: 0 4px 6px #0003; transition: transform .1s, background-color .2s;
+  box-shadow: 0 4px 3px rgba(0, 0, 0, 0.2); transition: transform .1s, background-color .2s;
 }
 .btn-modern-overlay:hover { background-color: var(--btn-bg-hover); transform: translateY(-2px); }
 .btn-modern-overlay:active { transform: translateY(0); }
 
+/* Share buttons: 36px circles, 8px apart, bottom-right (left 652px, top 491px). */
 .popup-share {
-  position: absolute; right: var(--share-right); bottom: var(--share-bottom);
-  display: flex; align-items: center; gap: .5rem; z-index: 2;
+  position: absolute; right: 3cqw; bottom: 1.75cqw;
+  display: flex; align-items: center; gap: 1cqw; z-index: 3;
   font-family: Poppins, sans-serif; font-weight: 600;
+}
+/* The visible label is part of the splash art (win) or .popup-share-title (lose). */
+.popup-share-label {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
 }
 .popup-share-link {
   display: inline-flex; align-items: center; justify-content: center;
-  width: 2rem; height: 2rem; border-radius: 50%;
+  width: 4.5cqw; height: 4.5cqw; border-radius: 50%;
   background: var(--btn-bg); color: #fff; text-decoration: none;
+  font-size: 2cqw; line-height: 1.3;
 }
 .popup-share-link:hover { background: var(--btn-bg-hover); }
+
+/* Lose popup: rebuilt from parts so it has the same frame as the win splash. */
+.popup-composed { background-color: #fff; aspect-ratio: 800 / 541; overflow: hidden; }
+.popup-art {
+  position: absolute; left: 2.5cqw; top: 2.5cqw; width: 94.875cqw; height: 54.5cqw;
+  overflow: hidden; background-color: #e3d243;
+}
+.popup-art-img { display: block; width: 100%; height: auto; }
+.popup-footer {
+  position: absolute; left: 0; top: 56.625cqw; width: 100%; height: 11cqw;
+  background-color: #fff;
+}
+.popup-share-pill {
+  position: absolute; left: 58.75cqw; top: 53cqw; width: 45cqw; height: 7.5cqw;
+  border-radius: 2.75cqw; background-color: #fff;
+}
+.popup-footer-logo {
+  position: absolute; left: 0; top: 57.44cqw; width: 43.7cqw; height: auto;
+}
+.popup-share-title {
+  position: absolute; left: 61.75cqw; top: 54.75cqw; z-index: 2;
+  font-family: Poppins, sans-serif; font-weight: 600; font-size: 2cqw; line-height: 1.3;
+  color: var(--ink); white-space: nowrap;
+}
+.popup-title {
+  position: absolute; left: 6.75cqw; top: 5cqw; margin: 0; z-index: 2;
+  font-family: "Cormorant Garamond", Georgia, serif; font-weight: 700; font-size: 7.5cqw;
+  line-height: normal; color: var(--title-color); white-space: nowrap;
+}

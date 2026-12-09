@@ -8,6 +8,7 @@ export const ASSET_MANIFEST = {
     introBackground: local("assets/images/bg_img.png"),
     splashWin: local("assets/static/end_splash_winner.png"),
     splashLose: local("assets/static/end_splash_looser.png"),
+    splashFooterLogo: local("assets/static/end_splash_footer_logo.png"),
   },
   cat: {
     idle: [
