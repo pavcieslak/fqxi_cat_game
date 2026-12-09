@@ -11,7 +11,7 @@ export const ASSET_MANIFEST = {
     splashFooterLogo: local("assets/static/end_splash_footer_logo.png"),
   },
   cat: {
-    idle: Array.from({ length: 9 }, (_, i) =>
+    idle: Array.from({ length: 7 }, (_, i) =>
       local(`assets/sequences/cat_idle/cat_idle_${i + 1}.png`),
     ),
     walk: [
