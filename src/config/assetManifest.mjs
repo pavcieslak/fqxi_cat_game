@@ -11,8 +11,8 @@ export const ASSET_MANIFEST = {
     splashFooterLogo: local("assets/static/end_splash_footer_logo.png"),
   },
   cat: {
-    // One sprite sheet: 18 cells of 256x256 px in a 5x4 grid.
-    idle: [local("assets/sequences/cat_idle/cat-idle.png")],
+    // One sprite sheet: 30 cells of 513x513 px in a 6x5 grid.
+    idle: [local("assets/sequences/cat_idle/cat_idle.png")],
     walk: [
       local("assets/sequences/cat_walking/cat_walk_1.png"),
       local("assets/sequences/cat_walking/cat_walk_2.png"),
