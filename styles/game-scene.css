@@ -17,6 +17,8 @@
 
   /* Sky: transparent at the top so the picture shows through, tinted blue at the bottom. */
   --scene-sky-image: url(/fqxi/assets/images/bg_img.png);
+  /* Placeholder shown when bg_img.png is missing: white -> light blue */
+  --scene-sky-placeholder: linear-gradient(to bottom, #ffffff 0%, #bfe3ff 100%);
   --scene-sky-top: rgba(255,255,255,.9);
   --scene-sky-bottom: rgba(95, 163, 232, 0.8);
 
@@ -49,10 +51,10 @@
   right: 0;
   bottom: 0;
   left: 0;
-  background-image: linear-gradient(to bottom, var(--scene-sky-top) 0%, var(--scene-sky-bottom) 100%), var(--scene-sky-image);
-  background-size: 100% 100%, cover;
-  background-position: 0 0, center;
-  background-repeat: no-repeat, no-repeat;
+  background-image: linear-gradient(to bottom, var(--scene-sky-top) 0%, var(--scene-sky-bottom) 100%), var(--scene-sky-image), var(--scene-sky-placeholder);
+  background-size: 100% 100%, cover, 100% 100%;
+  background-position: 0 0, center, 0 0;
+  background-repeat: no-repeat, no-repeat, no-repeat;
   z-index: 0;
 }
 
