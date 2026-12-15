@@ -7,7 +7,7 @@
  *   .game-hud, .hud-column, .hud-center-column, .level-indicator - top bar
  *   .clock-timer, .clock-number       - countdown clock (turns .danger at 30s or less)
  *
- * Images: clouds -> assets/static/clouds2.png, clock face -> assets/static/timer_bg.png,
+ * Images: clouds -> assets/static/clouds2.png, clock face -> drawn in CSS (see Clock below),
  * sky picture -> assets/images/bg_img.png. Replace those files to change the art.
  */
 
@@ -28,7 +28,7 @@
   --scene-clouds-tile-width: 1200px;
 
   /* Clock */
-  --clock-number-font-size: 2.25rem;
+  --clock-number-size: 38cqw;          /* digit size, % of the clock width */
   --clock-number-font-weight: 700;
   --clock-number-color: #000;
   --clock-number-color-danger: #ef4444;
@@ -39,6 +39,10 @@
   --clock-height: 5rem;
   --clock-width-md: 7rem;
   --clock-height-md: 7rem;
+  --clock-face: #ffffff;
+  --clock-face-edge: #f4f0fa;
+  --clock-ring-inner: #ceaa38;           /* gold */
+  --clock-ring-outer: #392c53;           /* purple */
 }
 
 /* ---------- Sky background ---------- */
@@ -93,18 +97,28 @@
 }
 
 /* ---------- Clock / timer ---------- */
+/* The clock face is drawn here (no picture): purple outer ring, gold ring, white face.
+ * Every part is sized in percent of the clock, and the digits in "cqw" (percent of the
+ * clock's width), so the number always fits inside the circle at any clock size.
+ * To resize the clock, change only the width/height values below.            */
 
 .clock-timer {
   position: relative;
   width: var(--clock-width);
   height: var(--clock-height);
+  container-type: size;          /* lets .clock-number size itself from the clock */
   display: flex;
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
   box-shadow: 0 10px 15px -3px #0003;
-  transition: all .5s duration;
-  background: #fff;
+  transition: transform .5s, filter .5s;
+  background: radial-gradient(circle closest-side,
+    var(--clock-face) 0 83%,
+    var(--clock-face-edge) 87.5%,
+    var(--clock-ring-inner) 88% 93%,
+    var(--clock-ring-outer) 93.5% 99.4%,
+    transparent 100%);
 }
 
 @media (min-width: 768px) {
@@ -115,9 +129,9 @@
   .clock-timer { width: 9rem; height: 9rem; }
 }
 
+/* Phones held sideways: smaller clock (the digits shrink with it). */
 @media (max-height: 420px) and (orientation: landscape) {
   .clock-timer { width: 3.5rem; height: 3.5rem; }
-  .clock-number { font-size: calc(var(--clock-number-font-size) * .8); }
 }
 
 .clock-timer.danger {
@@ -125,24 +139,23 @@
 }
 
 .clock-number {
-  font-size: var(--clock-number-font-size);
+  /* 38% of the clock width: "180" stays inside the white face at every size. */
+  font-size: var(--clock-number-size);
+  line-height: 1;
   font-weight: var(--clock-number-font-weight);
   font-family: var(--clock-number-font-family);
-  color: var(--color-black);
+  font-variant-numeric: tabular-nums;
+  color: var(--clock-number-color);
   text-shadow: var(--clock-number-shadow);
   z-index: 10;
   position: relative;
-  transition: all .3s duration;
+  transition: color .3s, text-shadow .3s;
   white-space: nowrap;
 }
 
 .clock-timer.danger .clock-number {
   color: var(--clock-number-color-danger);
   text-shadow: var(--clock-number-shadow-danger);
-}
-
-@media (min-width: 768px) {
-  .clock-number { font-size: calc(var(--clock-number-font-size) * 1.67); }
 }
 
 /* ---------- Top HUD ---------- */
@@ -218,4 +231,131 @@ div:has(> .scene-background):has(.clock-timer.danger)::after {
 @keyframes danger-vignette-in {
   from { opacity: 0; }
   to { opacity: 1; }
+}
+
+/* ---------- Level picker on phones held sideways ----------
+   Centred card that fills the screen height, with a margin all round so the sky and
+   clouds show, and clear of the music button in the corner. All four levels sit in one
+   row, so nothing needs scrolling. (Loaded after index.css, whose own phone rules for
+   the menu were being overridden.) */
+@media (max-height: 500px) and (orientation: landscape) {
+  .branded-content:has(> .menu-card) {
+    --menu-gap-y: max(14px, 4vh, env(safe-area-inset-top), env(safe-area-inset-bottom));
+    --menu-gap-x: max(76px, env(safe-area-inset-left), env(safe-area-inset-right)); /* music button = 12 + 56px */
+    padding: var(--menu-gap-y) var(--menu-gap-x);
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .branded-content .menu-card {
+    width: min(100%, 760px);
+    height: 100%;
+    max-height: none;
+    overflow: hidden;
+  }
+  .menu-card .menu-header { padding: clamp(8px, 3vh, 16px) 1rem clamp(6px, 2.2vh, 12px); }
+  .menu-card .menu-title { font-size: clamp(1.4rem, 8vh, 2.2rem); margin-bottom: .2rem; }
+  .menu-card .menu-subtitle { font-size: clamp(.7rem, 3.4vh, .9rem); }
+  .menu-card .menu-body { flex: 1; min-height: 0; display: flex; padding: clamp(8px, 3vh, 16px); }
+  .menu-card .level-grid { flex: 1; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(6px, 2vh, 12px); width: 100%; }
+  .menu-card .level-btn { min-width: 0; justify-content: center; padding: .5rem .35rem; gap: clamp(2px, 1.2vh, 8px); }
+  .menu-card .level-btn-title { font-size: min(clamp(1rem, 6.5vh, 1.6rem), 3vw); white-space: nowrap; display: flex; align-items: center; gap: .2em; }
+  .menu-card .level-btn-title svg { width: .8em; height: .8em; flex: none; }
+  .menu-card .level-btn-subtitle { font-size: min(clamp(.6rem, 3vh, .8rem), 2vw); white-space: nowrap; letter-spacing: .04em; text-align: center; }
+  .menu-card .level-btn-tag { font-size: clamp(.55rem, 2.6vh, .7rem); }
+}
+
+/* ---------- Touch screens: keep the bottom buttons out of the phone's edge zones ----------
+   The page runs edge to edge (viewport-fit=cover), so the left button group sat in the
+   bottom-left corner, under the notch / rounded corner and inside the system's edge-swipe
+   (back) and home-bar zones, where the phone can swallow taps. That's why the left gate and
+   "i" buttons missed taps while the right-hand ones didn't. Both groups now stay clear of
+   the safe areas plus a small margin. */
+@media (pointer: coarse) {
+  .controls-group.left  { left:  calc(max(env(safe-area-inset-left), 0px) + 22px); }
+  .controls-group.right { right: calc(max(env(safe-area-inset-right), 0px) + 22px); }
+  .controls-group { bottom: calc(max(env(safe-area-inset-bottom), 0px) + 14px); }
+}
+
+/* ---------- Briefing (before a level and the in-game "i" window) on phones ----------
+   Sideways: the card fills the screen height (margin all round, clear of the music
+   button); the two columns (Mission goal / Controls) scroll on their own if needed, and the
+   Play button is always visible underneath. Upright: header clears the music button and the
+   Play button text stays on one line. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .branded-content:has(> .instructions-card) {
+    padding: max(12px, 3.5vh, env(safe-area-inset-top), env(safe-area-inset-bottom))
+             max(76px, env(safe-area-inset-left), env(safe-area-inset-right));
+    overflow: hidden;
+  }
+  .branded-content > .instructions-card { width: min(100%, 860px); height: 100%; max-height: none; }
+  .instructions-modal {
+    width: calc(100vw - 2 * max(10px, env(safe-area-inset-left), env(safe-area-inset-right)));
+    max-width: 900px;
+    height: calc(100dvh - 2 * max(10px, 3vh, env(safe-area-inset-top), env(safe-area-inset-bottom)));
+    max-height: none;
+  }
+  .instructions-modal-scroll { display: flex; overflow: hidden; }
+  .instructions-modal .instructions-card { flex: 1; width: 100%; max-height: none; }
+  .instructions-modal .scroll-hint { display: none; }
+
+  .instructions-card { display: flex; flex-direction: column; overflow: hidden; }
+  .instructions-card .instructions-header,
+  .instructions-modal .instructions-card .instructions-header { padding: clamp(6px, 2.4vh, 12px) 3.5rem clamp(6px, 2.4vh, 12px) 1rem; }
+  .instructions-card .instructions-title { font-size: clamp(.95rem, 5vh, 1.25rem); gap: .5rem; }
+  .instructions-card .instructions-header p { margin-top: .1rem; font-size: clamp(.68rem, 3.2vh, .85rem); }
+  .instructions-card .instructions-grid,
+  .instructions-modal .instructions-card .instructions-grid {
+    flex: 1; min-height: 0;
+    grid-template-columns: 1fr 1fr; gap: clamp(8px, 2.5vh, 14px);
+    padding: clamp(6px, 2.4vh, 12px) .9rem;
+  }
+  .instructions-card .instructions-grid > div {
+    min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+    scrollbar-width: thin;
+  }
+  .instructions-card .instructions-grid > div > * + * { margin-top: .4rem; }
+  .instructions-card .section-title { font-size: clamp(.72rem, 3.4vh, .9rem); margin-bottom: 0; }
+  .instructions-card .goal-content { padding: .5rem .6rem; gap: .35rem; }
+  .instructions-card .goal-content p { font-size: clamp(.68rem, 3.2vh, .8rem); line-height: 1.4; }
+  .instructions-card .goal-visual .goal-particle-icon { width: 28px; height: 28px; }
+  .instructions-card .phys-note { font-size: clamp(.64rem, 3vh, .76rem); margin-top: .5rem; padding-top: .45rem; line-height: 1.4; }
+  .instructions-card .control-row { padding: .3rem .6rem; min-height: 0; font-size: clamp(.68rem, 3.2vh, .8rem); }
+  .instructions-card .control-row .gap-3 > :first-child { padding: .3rem; }
+  .instructions-card .control-row svg { width: 16px; height: 16px; }
+  .instructions-card .start-btn-container,
+  .instructions-modal .instructions-card .start-btn-container { padding: clamp(6px, 2.2vh, 12px) 1rem; }
+  .instructions-card .start-game-btn,
+  .instructions-modal .instructions-card .start-game-btn {
+    width: auto; padding: clamp(6px, 2.4vh, 11px) 2.2rem; font-size: clamp(.9rem, 4.4vh, 1.05rem); white-space: nowrap;
+  }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  .instructions-card .instructions-header { padding-left: 4.75rem; }   /* clear of the music button */
+  .instructions-card .start-game-btn { padding: .8rem 1rem; font-size: 1.05rem; white-space: nowrap; }
+}
+
+/* DEV ONLY Force Win / Force Lose: sits in the bottom-left button row, after the "i" button. */
+.controls-group.left .dev-panel {
+  position: static; transform: none; align-self: flex-end;
+  flex-direction: column; gap: .3rem; margin-left: .25rem;
+}
+.controls-group.left .dev-btn { padding: .3rem .6rem; font-size: .75rem; line-height: 1.2; white-space: nowrap; }
+
+/* ---------- Level picker on phones held upright ----------
+   Centred card filling the screen height (margin all round so the clouds show), title
+   clear of the music button, and the four levels stacked to fill the space. */
+@media (max-width: 600px) and (orientation: portrait) {
+  .branded-content:has(> .menu-card) {
+    padding: max(28px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right))
+             max(28px, env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left));
+    justify-content: center; align-items: center; overflow: hidden;
+  }
+  .branded-content .menu-card { height: 100%; max-height: none; overflow: hidden; }
+  .menu-card .menu-header { padding: 1.1rem 1rem .9rem 4.5rem; text-align: left; }   /* clear of the music button */
+  .menu-card .menu-title { font-size: clamp(1.6rem, 8.5vw, 2.4rem); margin-bottom: .3rem; }
+  .menu-card .menu-subtitle { font-size: .85rem; margin: 0; }
+  .menu-card .menu-body { flex: 1; min-height: 0; display: flex; padding: .9rem; }
+  .menu-card .level-grid { flex: 1; grid-template-columns: 1fr; grid-auto-rows: 1fr; gap: .7rem; width: 100%; }
+  .menu-card .level-btn { justify-content: center; min-height: 0; }
 }
