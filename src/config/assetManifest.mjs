@@ -8,19 +8,15 @@ export const ASSET_MANIFEST = {
     introBackground: local("assets/images/bg_img.png"),
     splashWin: local("assets/static/end_splash_winner.png"),
     splashLose: local("assets/static/end_splash_looser.png"),
+    splashFooterLogo: local("assets/static/end_splash_footer_logo.png"),
   },
   cat: {
-    idle: [
-      local("assets/sequences/cat_idle/cat_idle_1.png"),
-      local("assets/sequences/cat_idle/cat_idle_2.png"),
-      local("assets/sequences/cat_idle/cat_idle_3.png"),
-    ],
-    walk: [
-      local("assets/sequences/cat_walking/cat_walk_1.png"),
-      local("assets/sequences/cat_walking/cat_walk_2.png"),
-      local("assets/sequences/cat_walking/cat_walk_3.png"),
-      local("assets/sequences/cat_walking/cat_walk_4.png"),
-    ],
+    // One sprite sheet: 30 cells of 513x513 px in a 6x5 grid.
+    idle: [local("assets/sequences/cat_idle/cat_idle.png")],
+    // One sprite sheet: 9 cells of 513x513 px in a 3x3 grid.
+    turn: [local("assets/sequences/cat_walking/cat_turn.png")],
+    // One sprite sheet: 30 cells of 513x513 px in a 6x5 grid.
+    walk: [local("assets/sequences/cat_walking/cat_walk.png")],
     zap: [
       local("assets/sequences/cat_zap/cat_zap_1.png"),
       local("assets/sequences/cat_zap/cat_zap_2.png"),
@@ -35,6 +31,9 @@ export const ASSET_MANIFEST = {
       local("assets/sequences/cat_win/cat_dance_6.png"),
       local("assets/sequences/cat_win/cat_dance_7.png"),
     ],
+    eat: Array.from({ length: 30 }, (_, i) =>
+      local(`assets/sequences/cat_eat/cat_eat_${String(i + 1).padStart(2, "0")}.png`),
+    ),
     hand: [
       local("assets/sequences/cat_open_gate/cat_open_gate_1.png"),
       local("assets/sequences/cat_open_gate/cat_open_gate_2.png"),

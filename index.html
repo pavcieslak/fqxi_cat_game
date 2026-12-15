@@ -2,10 +2,20 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
     <title>Maxwell's Cat</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Mobile web app: install to home screen = full screen, landscape (see manifest.webmanifest). -->
+    <link rel="manifest" href="/fqxi/manifest.webmanifest">
+    <meta name="theme-color" content="#764c8d">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Maxwell's Cat">
+    <link rel="apple-touch-icon" href="/fqxi/assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/fqxi/assets/icons/icon-192.png">
+    <!-- Tailwind classes pre-built into a static file (was the cdn.tailwindcss.com runtime compiler). Rebuild: see docs/performance.md -->
+    <link rel="stylesheet" href="/fqxi/styles/tailwind.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Poppins:wght@400;600&family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet">
     <style>
       body {
         font-family: 'Fredoka', sans-serif;
@@ -13,12 +23,28 @@
         background-color: #ffffff;
       }
     </style>
-    <script src="/fqxi/level-access.js" data-unlock-all-levels="true"></script>
+    <script src="/fqxi/level-access.js" data-unlock-all-levels="false"></script>
+    <!-- DEV ONLY: Force Win / Force Lose buttons. Set data-enabled="false" to hide them. -->
+    <script src="/fqxi/dev-tools.js" data-enabled="true"></script>
+    <!-- Clock tick sound in the last 30 seconds. Set data-enabled="false" to turn it off. -->
+    <script src="/fqxi/timer-tick.js" data-enabled="true"></script>
+    <!-- Phones: full screen + landscape when Play is pressed, and vibration (haptics). Settings at the top of the file. -->
+    <script src="/fqxi/mobile-app.js" data-enabled="true"></script>
+    <!-- Sound effects preloaded into memory so they play instantly (gate, zap, shake...). data-enabled="false" turns it off. -->
+    <script src="/fqxi/sfx.js" data-enabled="true"></script>
+    <!-- Phone touch fixes for the gate / info / shake / zap buttons. data-enabled="false" turns it off. -->
+    <script src="/fqxi/touch-controls.js" data-enabled="true"></script>
+    <script src="/fqxi/perf/baked-shadows.js"></script>
+    <!-- Physics layer: memory bits, thermometers, pressure arrow, science text. data-enabled="false" turns it off. -->
+    <script src="/fqxi/physics-hud.js" data-enabled="true"></script>
+    <link rel="stylesheet" href="/fqxi/physics-hud.css">
     <script type="module" crossorigin src="/fqxi/app.js"></script>
     <script src="/fqxi/tooltip-unifier.js" defer></script>
     <link rel="stylesheet" href="/fqxi/index.css">
     <link rel="stylesheet" href="/fqxi/styles/game-scene.css">
     <link rel="stylesheet" href="/fqxi/popups/end-popup.css">
+    <!-- Intro screen before the level picker (assets/images/intro_screen.jpg + buttons). -->
+    <link rel="stylesheet" href="/fqxi/intro-screen.css">
     <script src="/fqxi/popups/end-popup.js"></script>
   </head>
   <body>

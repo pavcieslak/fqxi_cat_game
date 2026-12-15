@@ -83,6 +83,12 @@ class Handler(SimpleHTTPRequestHandler):
                 return None  # already wrote
         return super().send_head()
 
+    def end_headers(self):
+        # Never cache: edited images/scripts show up on the next refresh.
+        if "Cache-Control" not in "".join(h.decode("latin-1") for h in getattr(self, "_headers_buffer", [])):
+            self.send_header("Cache-Control", "no-store")
+        super().end_headers()
+
     def log_message(self, fmt, *args):
         # Suppress noisy livereload poll requests
         request_path = str(args[0]) if args else ""
