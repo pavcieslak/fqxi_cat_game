@@ -13,6 +13,8 @@ export const ASSET_MANIFEST = {
   cat: {
     // One sprite sheet: 30 cells of 513x513 px in a 6x5 grid.
     idle: [local("assets/sequences/cat_idle/cat_idle.png")],
+    // One sprite sheet: 9 cells of 513x513 px in a 3x3 grid.
+    turn: [local("assets/sequences/cat_walking/cat_turn.png")],
     // One sprite sheet: 30 cells of 513x513 px in a 6x5 grid.
     walk: [local("assets/sequences/cat_walking/cat_walk.png")],
     zap: [

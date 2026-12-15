@@ -16,6 +16,10 @@
 
   // Shown only while a level is being played (app.js publishes window.__fqxiDev).
   const sync = () => {
+    // Sit in the bottom-left button row (after the "i" button) when it exists.
+    const row = document.querySelector(".controls-group.left");
+    if (row && panel.parentNode !== row) { row.appendChild(panel); panel.style.position = ""; }
+    else if (!row && panel.parentNode !== document.body) { document.body.appendChild(panel); panel.style.position = "fixed"; }
     const onGameScreen = !!document.querySelector(".game-hud");
     panel.style.display = onGameScreen && window.__fqxiDev?.state === "PLAYING" ? "" : "none";
   };
