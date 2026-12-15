@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <title>Maxwell's Cat</title>
+    <!-- Mobile web app: install to home screen = full screen, landscape (see manifest.webmanifest). -->
+    <link rel="manifest" href="manifest.webmanifest?v=20261215151204">
+    <meta name="theme-color" content="#764c8d">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Maxwell's Cat">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png">
+    <!-- Tailwind classes pre-built into a static file (was the cdn.tailwindcss.com runtime compiler). Rebuild: see docs/performance.md -->
+    <link rel="stylesheet" href="styles/tailwind.css?v=20261215151204">
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Poppins:wght@400;600&family=Cormorant+Garamond:wght@700&display=swap" rel="stylesheet">
+    <style>
+      body {
+        font-family: 'Fredoka', sans-serif;
+        overflow: hidden;
+        background-color: #ffffff;
+      }
+    </style>
+    <script src="level-access.js?v=20261215151204" data-unlock-all-levels="false"></script>
+    <!-- DEV ONLY: Force Win / Force Lose buttons. Set data-enabled="false" to hide them. -->
+    <script src="dev-tools.js?v=20261215151204" data-enabled="true"></script>
+    <!-- Clock tick sound in the last 30 seconds. Set data-enabled="false" to turn it off. -->
+    <script src="timer-tick.js?v=20261215151204" data-enabled="true"></script>
+    <!-- Phones: full screen + landscape when Play is pressed, and vibration (haptics). Settings at the top of the file. -->
+    <script src="mobile-app.js?v=20261215151204" data-enabled="true"></script>
+    <!-- Sound effects preloaded into memory so they play instantly (gate, zap, shake...). data-enabled="false" turns it off. -->
+    <script src="sfx.js?v=20261215151204" data-enabled="true"></script>
+    <!-- Phone touch fixes for the gate / info / shake / zap buttons. data-enabled="false" turns it off. -->
+    <script src="touch-controls.js?v=20261215151204" data-enabled="true"></script>
+    <script src="perf/baked-shadows.js?v=20261215151204"></script>
+    <!-- Physics layer: memory bits, thermometers, pressure arrow, science text. data-enabled="false" turns it off. -->
+    <script src="physics-hud.js?v=20261215151204" data-enabled="true"></script>
+    <link rel="stylesheet" href="physics-hud.css?v=20261215151204">
+    <script type="module" crossorigin src="app.js?v=20261215151204"></script>
+    <script src="tooltip-unifier.js?v=20261215151204" defer></script>
+    <link rel="stylesheet" href="index.css?v=20261215151204">
+    <link rel="stylesheet" href="styles/game-scene.css?v=20261215151204">
+    <link rel="stylesheet" href="popups/end-popup.css?v=20261215151204">
+    <!-- Intro screen before the level picker (assets/images/intro_screen.jpg + buttons). -->
+    <link rel="stylesheet" href="intro-screen.css?v=20261215151204">
+    <script src="popups/end-popup.js?v=20261215151204"></script>
+  </head>
+  <body>
+    <div id="root"></div> 
+    
+<div id="build-version" style="position:fixed;right:max(6px,env(safe-area-inset-right));bottom:max(2px,env(safe-area-inset-bottom));z-index:9999;pointer-events:none;font:500 9px/1.2 Poppins,sans-serif;color:#fff;opacity:.55;text-shadow:0 0 2px #000">v 2026-12-15 15:12</div>
+</body>
+</html>
