@@ -2,7 +2,7 @@ const path = require('path');
 
 /** Colours, fonts and shadows from the Figma file. "lg" is where the desktop layout starts. */
 module.exports = {
-  content: [path.join(__dirname, '../*.html'), path.join(__dirname, '../js/*.js')],
+  content: [path.join(__dirname, 'templates/*.html'), path.join(__dirname, '../js/*.js')],
   theme: {
     screens: { sm: '640px', md: '768px', lg: '1224px' },
     extend: {
