@@ -1,0 +1,142 @@
+/* Source styles. Edit this file, then rebuild css/style.css from the landing folder:
+   npx tailwindcss@3.4.17 -c src/tailwind.config.cjs -i src/input.css -o css/style.css --minify */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :focus-visible { outline: 3px solid #f5a623; outline-offset: 3px; }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1224px] px-6; }
+  .cloud { @apply absolute aspect-[300/130] h-auto opacity-55; }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-purple font-semibold tracking-[.01em] text-white shadow-btn transition duration-150;
+  }
+  .btn:hover { @apply -translate-y-0.5 bg-purple-hover; }
+  .btn:active { @apply translate-y-0; }
+
+  /* Menu: dropdown on phones and tablets, inline row on desktop */
+  .menu {
+    @apply invisible absolute inset-x-0 top-full flex -translate-y-2 flex-col gap-1 bg-white px-6 pb-6 pt-2 opacity-0 shadow-header transition-all duration-200
+      lg:visible lg:static lg:translate-y-0 lg:flex-row lg:items-center lg:gap-[33px] lg:p-0 lg:opacity-100 lg:shadow-none;
+  }
+  .menu.is-open { @apply visible translate-y-0 opacity-100; }
+  .nav-link { @apply rounded py-3 text-lg transition-colors hover:text-purple lg:py-2; }
+  .menu-close, [aria-expanded="true"] .menu-open { display: none; }
+  [aria-expanded="true"] .menu-close { display: inline; }
+
+  .section-title { @apply mb-6 text-center font-display text-[32px] font-semibold leading-tight text-deep lg:mb-8 lg:text-[40px]; }
+
+  .card { @apply overflow-hidden rounded-[20px] border-[3px] border-line bg-white shadow-card; }
+  .step { @apply mx-auto w-full max-w-[420px] p-2.5 pb-6 text-center; }
+  .step img { @apply h-auto w-full rounded-[14px]; }
+  .step h3 { @apply mt-5 font-display text-[22px] font-semibold leading-tight md:text-lg lg:text-[22px]; }
+  .step p { @apply mx-auto mt-1.5 max-w-[316px] text-base leading-[25px]; }
+
+  .feature { @apply relative flex min-h-[132px] items-center gap-4 px-5 py-4 lg:min-h-[176px] lg:gap-[22px] lg:pl-[31px]; }
+  .feature > img { @apply h-[88px] w-[84px] shrink-0 object-contain lg:h-[124px] lg:w-[120px]; }
+  .feature h3 { @apply font-display text-xl font-semibold leading-tight lg:text-[26px]; }
+  .feature p { @apply mt-1.5 text-[15px] leading-[23px] lg:text-[17px] lg:leading-[27px]; }
+  .feature-media { @apply flex-col items-start pb-0 pr-0 sm:flex-row sm:items-center sm:justify-between; }
+  .feature-media > div { @apply pr-5 sm:max-w-[280px]; }
+  .feature-media > img { @apply ml-auto h-auto w-[258px] self-end object-fill lg:absolute lg:bottom-0 lg:right-0 lg:h-auto lg:w-[243px]; }
+
+  /* Privacy & Terms page */
+  .legal { @apply px-5 py-7 leading-7 md:px-10 md:py-10; }
+  .legal h2 { @apply mt-10 scroll-mt-24 font-display text-[28px] font-semibold leading-tight text-deep lg:scroll-mt-36; }
+  .legal h3 { @apply mt-6 text-lg font-semibold; }
+  .legal p { @apply mt-2; }
+  .legal a { @apply text-purple underline underline-offset-4 hover:text-purple-hover; }
+
+  .foot-link { @apply inline-block rounded py-2 hover:underline hover:underline-offset-4; }
+  .social { @apply grid h-11 w-11 place-items-center rounded-[10px] transition-transform hover:-translate-y-0.5; }
+  .social svg { @apply h-6 w-6 fill-white; }
+
+  /* Hero picture: positions are from the Figma phone (342 wide) and desktop (1176 wide) layouts */
+  .hero-art { @apply relative aspect-[342/284] w-full max-w-[342px] md:aspect-auto md:h-[410px] md:max-w-none; }
+  .particle { @apply absolute block w-[12.3%] -translate-x-1/2 -translate-y-1/2 md:w-[74px]; }
+  .particle img { @apply block h-auto w-full; }
+  .particle > svg:not(.heat) { @apply absolute left-1/2 top-1/2 h-[68%] w-[68%] -translate-x-1/2 -translate-y-1/2; }
+  /* Wavy lines behind the particles: on phones they are sized from the particle, so they always fit */
+  .heat { @apply absolute block h-[27%] w-[72%] opacity-80 md:h-6 md:w-16; }
+  @media (max-width: 767.98px) { #heat path { stroke-width: 5px; } } /* drawn small on phones, so thicker */
+  .p1 { left: 10.5%; top: 21%; }
+  .p2 { left: 6.2%;  top: 43%; }
+  .p3 { left: 7%;    top: 65.5%; }
+  .p4 { left: 89.5%; top: 17%; }
+  .p5 { left: 93.8%; top: 69%; }
+  .p6 { left: 91.2%; top: 89%; }
+}
+
+@layer utilities {
+  /* Tablet and small laptop: measured from the centre, close enough to fit 768px */
+  @media (min-width: 768px) {
+    .p1 { left: calc(50% - 262px); top: 130px; }
+    .p2 { left: calc(50% - 318px); top: 232px; }
+    .p3 { left: calc(50% - 275px); top: 335px; }
+    .p4 { left: calc(50% + 262px); top: 134px; }
+    .p5 { left: calc(50% + 318px); top: 240px; }
+    .p6 { left: calc(50% + 255px); top: 340px; }
+  }
+  @media (min-width: 1224px) {
+    .p1 { left: 291px;  top: 150px; }
+    .p2 { left: 150px;  top: 242px; }
+    .p3 { left: 258px;  top: 343px; }
+    .p4 { left: 911px;  top: 154px; }
+    .p5 { left: 1025px; top: 254px; }
+    .p6 { left: 896px;  top: 350px; }
+  }
+}
+
+/* ---- Motion. Only transform/translate/rotate move, so the browser can keep it smooth. ----
+   Clouds cross the sky and loop: --t = seconds per crossing, --at = where they start (0 left, 1 right).
+   Particles float on separate sideways, up/down and tilt timings, so a path does not visibly repeat:
+   --x / --y = seconds per swing, --d = head start. --dx / --dy = how far they travel. */
+@media (prefers-reduced-motion: no-preference) {
+  .cloud {
+    left: 0 !important; right: auto !important;
+    animation: cloud-cross var(--t) linear calc(var(--t) * var(--at) * -1) infinite,
+               cloud-bob 9s var(--sine) calc(var(--at) * -18s) infinite alternate;
+  }
+  .cloud:nth-child(1) { --t: 130s; --at: .185; }
+  .cloud:nth-child(2) { --t: 85s;  --at: .87; }
+  .cloud:nth-child(3) { --t: 95s;  --at: .15; }
+  .cloud:nth-child(4) { --t: 90s;  --at: .85; }
+  .cloud:nth-child(5) { --t: 105s; --at: .12; }
+  .cloud:nth-child(6) { --t: 115s; --at: .92; }
+
+  .particle {
+    --dx: 5px; --dy: 7px;
+    animation: float-x var(--x) var(--sine) var(--d) infinite alternate,
+               float-y var(--y) var(--sine) var(--d) infinite alternate,
+               float-tilt 6.500s var(--sine) var(--d) infinite alternate;
+  }
+  .p1 { --x: 5.300s; --y: 3.700s; --d: -1.100s; }
+  .p2 { --x: 4.500s; --y: 3.100s; --d: -3.900s; }
+  .p3 { --x: 5.900s; --y: 4.100s; --d: -6.200s; }
+  .p4 { --x: 4.900s; --y: 3.300s; --d: -2.500s; }
+  .p5 { --x: 5.600s; --y: 3.900s; --d: -7.400s; }
+  .p6 { --x: 4.300s; --y: 3.500s; --d: -5.100s; }
+  .heat { animation: heat-pulse 2.600s var(--sine) var(--d) infinite alternate; }
+
+  @media (min-width: 768px) {
+    .particle { --dx: 8px; --dy: 14px; }
+  }
+  @media (min-width: 1224px) {
+    .particle { --dx: 16px; --dy: 18px; }
+  }
+}
+:root { --sine: cubic-bezier(.37, 0, .63, 1); }
+@keyframes cloud-cross { from { transform: translate3d(-110%, 0, 0); } to { transform: translate3d(100vw, 0, 0); } }
+@keyframes cloud-bob   { from { translate: 0 -7px; } to { translate: 0 7px; } }
+@keyframes float-x     { from { translate: calc(var(--dx) * -1) 0; } to { translate: var(--dx) 0; } }
+@keyframes float-y     { from { transform: translate(-50%, calc(-50% - var(--dy))); } to { transform: translate(-50%, calc(-50% + var(--dy))); } }
+@keyframes float-tilt  { from { rotate: -9deg; } to { rotate: 9deg; } }
+@keyframes heat-pulse  { from { opacity: .65; scale: .9 1; } to { opacity: 1; scale: 1.05 1; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, ::before, ::after { transition: none !important; }
+}
