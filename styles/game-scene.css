@@ -72,6 +72,8 @@
   z-index: 1;
   pointer-events: none;
   overflow: hidden;
+  /* app.js sets the picture on this element; only the moving ::before copy should show it. */
+  background-size: 0 0;
 }
 
 /* Scroll with transform (GPU-composited) instead of animating background-position,
