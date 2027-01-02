@@ -26,9 +26,16 @@ Don't edit `dist/` or `css/style.css` by hand, because each build replaces them.
 | `legalLastUpdated` | "Last updated" date on the legal page, written as it should appear. Change it when the legal text changes. |
 | `ogImage` | Picture shown when the page is shared. A file in `assets/`, 1200 x 630 pixels. |
 | `xHandle` | Optional X account, e.g. `@catdeamon`, added to the X sharing tags. |
+| `seo.title` | **Always needed.** Page title in search results and the browser tab. About 60 characters fit. |
+| `seo.description` | **Always needed.** Text under the title in search results. About 155 characters fit. |
+| `seo.shareTitle`, `seo.shareDescription` | Title and text shown when the page is shared (Open Graph and X). If empty, the two fields above are used. |
+| `seo.shareImageAlt` | Describes the sharing picture for people who can't see it. Change it when `ogImage` changes. |
+| `seo.gameDescription`, `seo.genres` | Game description and list of genres for search engines (structured data, not visible on the page). |
 | `social.discord`, `social.x`, `social.youtube`, `social.github` | Full profile address for each footer icon. If empty, that icon is hidden. |
 
 "Required" fields may be empty in a preview, but `build:prod` will stop.
+
+In the `seo` texts, `{{siteName}}` is replaced by the site name. The `seo` fields don't change the text visible on the page, or the title of the legal page. Those are in `src/templates/`.
 
 Keep the quotes and commas in the file as they are. JSON files can't contain comments, which is why the fields are explained here.
 

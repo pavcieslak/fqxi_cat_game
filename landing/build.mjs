@@ -14,6 +14,7 @@ const prod = process.argv.includes('--prod');
 
 const REQUIRED = ['siteUrl', 'gameUrl', 'contactEmail', 'ownerName'];
 const TEXT_FIELDS = ['siteName', ...REQUIRED, 'copyrightName', 'legalLastUpdated', 'ogImage', 'xHandle'];
+const SEO_FIELDS = ['title', 'description', 'shareTitle', 'shareDescription', 'shareImageAlt', 'gameDescription'];
 const IMAGE_TYPES = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
 
 function stop(title, problems) {
@@ -38,7 +39,7 @@ const icons = [...new Set([...Object.values(templates).join('').matchAll(/\{\{#s
 
 const errors = [];
 const warnings = [];
-const c = { social: {} };
+const c = { social: {}, seo: {} };
 
 for (const key of TEXT_FIELDS) {
   const value = config[key] ?? '';
@@ -50,8 +51,27 @@ for (const key of icons) {
   if (typeof value !== 'string') errors.push(`social.${key} must be text in quotes.`);
   c.social[key] = String(value).trim();
 }
+for (const key of SEO_FIELDS) {
+  const value = config.seo?.[key] ?? '';
+  if (typeof value !== 'string') errors.push(`seo.${key} must be text in quotes.`);
+  // {{siteName}} is the only placeholder allowed in these texts
+  c.seo[key] = String(value).trim().replaceAll('{{siteName}}', () => c.siteName);
+  if (/\{\{|\}\}/.test(c.seo[key])) errors.push(`seo.${key} can only use the placeholder {{siteName}}.`);
+}
+for (const key of ['title', 'description']) if (!c.seo[key]) errors.push(`seo.${key} is empty.`);
+c.seo.shareTitle ||= c.seo.title;
+c.seo.shareDescription ||= c.seo.description;
+c.seo.shareImageAlt ||= c.siteName;
+c.seo.gameDescription ||= c.seo.description;
+const genres = config.seo?.genres ?? [];
+if (!Array.isArray(genres) || genres.some((g) => typeof g !== 'string' || !g.trim())) {
+  errors.push('seo.genres must be a list of texts, e.g. ["Puzzle", "Physics"].');
+}
+for (const key of Object.keys(config.seo ?? {})) {
+  if (key !== 'genres' && !SEO_FIELDS.includes(key)) warnings.push(`"seo.${key}" is not a known field and was ignored.`);
+}
 for (const key of Object.keys(config)) {
-  if (key !== 'social' && !TEXT_FIELDS.includes(key)) warnings.push(`"${key}" is not a known field and was ignored.`);
+  if (!['social', 'seo'].includes(key) && !TEXT_FIELDS.includes(key)) warnings.push(`"${key}" is not a known field and was ignored.`);
 }
 for (const key of Object.keys(config.social ?? {})) {
   if (!icons.includes(key)) warnings.push(`social.${key} has no icon in the footer and was ignored.`);
@@ -100,10 +120,10 @@ const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'VideoGame',
   name: c.siteName,
-  description: "A free physics puzzle game inspired by Maxwell's demon. Sort hot and cold particles, work the gate and feed the cat.",
+  description: c.seo.gameDescription,
   url: siteUrl,
   image: absolute(c.ogImage),
-  genre: ['Puzzle', 'Physics'],
+  ...(genres.length && { genre: genres.map((g) => g.trim()) }),
   gamePlatform: 'Web browser',
   applicationCategory: 'Game',
   operatingSystem: 'Any',
@@ -129,6 +149,7 @@ const values = {
   jsonLd: JSON.stringify(jsonLd, null, 2).replace(/</g, '\\u003c').replace(/^/gm, '  '),
 };
 for (const key of icons) values[`social.${key}`] = c.social[key];
+for (const key of SEO_FIELDS) values[`seo.${key}`] = c.seo[key];
 
 // ---- 3. Fill in the templates ----
 // {{name}} = escaped value, {{{name}}} = value as it is, {{#name}}...{{/name}} = kept only if name is not empty
