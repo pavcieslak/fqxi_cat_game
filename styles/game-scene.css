@@ -335,13 +335,6 @@ div:has(> .scene-background):has(.clock-timer.danger)::after {
   .instructions-card .start-game-btn { padding: .8rem 1rem; font-size: 1.05rem; white-space: nowrap; }
 }
 
-/* DEV ONLY Force Win / Force Lose: sits in the bottom-left button row, after the "i" button. */
-.controls-group.left .dev-panel {
-  position: static; transform: none; align-self: flex-end;
-  flex-direction: column; gap: .3rem; margin-left: .25rem;
-}
-.controls-group.left .dev-btn { padding: .3rem .6rem; font-size: .75rem; line-height: 1.2; white-space: nowrap; }
-
 /* ---------- Level picker on phones held upright ----------
    Centred card filling the screen height (margin all round so the clouds show), title
    clear of the music button, and the four levels stacked to fill the space. */

@@ -21,7 +21,7 @@ OUT = ROOT / "deploy" / "fqxi_web"
 ZIP = ROOT / "deploy" / "fqxi_web.zip"
 
 # Code and style files at the top of the package: "/fqxi/x" -> "x" (relative to index.html)
-TOP_FILES = ["index.html", "app.js", "dev-tools.js", "level-access.js", "timer-tick.js",
+TOP_FILES = ["index.html", "app.js", "level-access.js", "timer-tick.js",
              "physics-hud.js", "physics-hud.css", "tooltip-unifier.js", "index.css",
              "mobile-app.js", "manifest.webmanifest", "touch-controls.js",
              "intro-screen.css", "sfx.js"]
