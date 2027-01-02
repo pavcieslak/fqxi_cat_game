@@ -22,7 +22,7 @@
 
   /* Clouds */
   --scene-clouds-top: 5%;
-  --scene-clouds-height: 400px;
+  --scene-clouds-height: 216px;   /* clouds2.png is 1000x180, so 216px high = 1200px wide = the tile width below */
   --scene-clouds-opacity: 0.5;
   --scene-clouds-speed: 120s;
   --scene-clouds-tile-width: 1200px;
