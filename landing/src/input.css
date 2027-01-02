@@ -1,5 +1,4 @@
-/* Source styles. Edit this file, then rebuild css/style.css from the landing folder:
-   npx tailwindcss@3.4.17 -c src/tailwind.config.cjs -i src/input.css -o css/style.css --minify */
+/* Source styles. Edit this file, then run "npm run build" in the landing folder. */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;

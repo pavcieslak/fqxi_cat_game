@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <title>{{seo.title}}</title>
+  <meta name="description" content="{{seo.description}}">
+  <link rel="canonical" href="{{siteUrl}}">
+  <meta name="theme-color" content="#764c8d">
+
+  <!-- Open Graph: Facebook, LinkedIn, WhatsApp, Discord, Slack, iMessage -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{siteName}}">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="{{siteUrl}}">
+  <meta property="og:title" content="{{seo.shareTitle}}">
+  <meta property="og:description" content="{{seo.shareDescription}}">
+  <meta property="og:image" content="{{ogImageUrl}}">
+  <meta property="og:image:type" content="{{ogImageType}}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{seo.shareImageAlt}}">
+
+  <!-- X (Twitter) -->
+  <meta name="twitter:card" content="summary_large_image">
+  {{#xHandle}}
+  <meta name="twitter:site" content="{{xHandle}}">
+  {{/xHandle}}
+  <meta name="twitter:title" content="{{seo.shareTitle}}">
+  <meta name="twitter:description" content="{{seo.shareDescription}}">
+  <meta name="twitter:image" content="{{ogImageUrl}}">
+  <meta name="twitter:image:alt" content="{{seo.shareImageAlt}}">
+
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Poppins:wght@400;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+
+  <script type="application/ld+json">
+{{{jsonLd}}}
+  </script>
+</head>
+
+<body class="font-body text-ink bg-sky-page antialiased">
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-white focus:px-5 focus:py-3">Skip to content</a>
+
+  <!-- Reused drawings -->
+  <svg class="hidden" aria-hidden="true">
+    <symbol id="cloud" viewBox="0 0 300 130"><path fill="#fff" d="M22 130C8 130 0 120 0 107C0 92 12 81 28 81C32 81 36 82 39 83C44 64 58 52 77 52C82 52 86 53 90 54C98 23 122 0 153 0C187 0 213 24 219 57C224 55 229 54 235 54C256 54 272 69 275 89C290 90 300 100 300 113C300 123 293 130 282 130Z"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M6 3l14 9-14 9z"/></symbol>
+    <symbol id="wave-red" viewBox="0 0 50 50"><path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" d="M3 25C7 13 10 13 14 25S21 37 25 25S32 13 36 25S43 37 47 25"/></symbol>
+    <symbol id="wave-blue" viewBox="0 0 50 50"><path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M3 25C5.3 12 7 12 9.3 25S13.300 38 15.600 25S19.600 12 21.900 25S25.900 38 28.100 25S32.100 12 34.400 25S38.400 38 40.700 25S44.700 12 47 25"/></symbol>
+    <symbol id="heat" viewBox="0 0 64 24"><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M4 12C8 2 13 2 18 12S27 22 32 12S41 2 46 12S56 22 60 12"/></symbol>
+  </svg>
+
+  <header class="sticky top-0 z-40 bg-white shadow-header">
+    <div class="wrap flex h-[68px] items-center justify-between lg:h-[120px]">
+      <a href="#top" aria-label="{{siteName}}, home"><img src="assets/logo-flat.svg" alt="" width="1210" height="294" class="h-auto w-[150px] lg:w-[232px]"></a>
+
+      <button id="menu-button" type="button" aria-expanded="false" aria-controls="menu" class="-mr-2 grid h-11 w-11 place-items-center rounded-lg text-deep lg:hidden">
+        <span class="sr-only">Menu</span>
+        <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="menu-open" d="M4 6h16M4 12h16M4 18h16"/><path class="menu-close" d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+
+      <nav id="menu" aria-label="Main" class="menu">
+        <a class="nav-link" href="#top">Home</a>
+        <a class="nav-link" href="#how-to-play">How to Play</a>
+        <a class="nav-link" href="#features">Features</a>
+        <a class="nav-link" href="#community">Community</a>
+        <!-- PLAY LINK: also used by the big hero button below -->
+        <a class="btn px-[26px] py-[17px] text-base leading-6 max-lg:mt-2" href="{{gameUrl}}"><svg class="h-5 w-5" aria-hidden="true"><use href="#play"/></svg>PLAY NOW</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="top" class="relative overflow-hidden">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0">
+      <svg class="cloud left-[-30px] top-[30px] w-[110px] lg:left-[7.400%] lg:top-[106px] lg:w-[176px]"><use href="#cloud"/></svg>
+      <svg class="cloud right-[-60px] top-[180px] w-[150px] lg:right-[-90px] lg:top-[192px] lg:w-[330px]"><use href="#cloud"/></svg>
+      <svg class="cloud left-[-50px] top-[450px] w-[150px] lg:left-[-70px] lg:top-[662px] lg:w-[306px]"><use href="#cloud"/></svg>
+      <svg class="cloud right-[-50px] top-[540px] w-[150px] lg:top-[722px] lg:w-[320px]"><use href="#cloud"/></svg>
+      <svg class="cloud left-[-70px] top-[66%] w-[150px] lg:left-[-90px] lg:w-[265px]"><use href="#cloud"/></svg>
+      <svg class="cloud right-[-60px] top-[82%] w-[150px] lg:right-[-100px] lg:w-[240px]"><use href="#cloud"/></svg>
+    </div>
+
+    <main id="main" class="relative">
+      <!-- Hero -->
+      <section class="wrap flex flex-col items-center pt-10 text-center lg:pt-[78px]">
+        <h1 class="flex flex-col items-center">
+          <img src="assets/logo.svg" alt="{{siteName}}" width="1210" height="294" class="h-auto w-[334px] max-w-full md:w-[560px] lg:w-[790px]">
+          <span class="font-semibold leading-normal text-deep text-[17px] md:text-2xl lg:text-[30px]">MAXWELL’S DEMON PUZZLE GAME</span>
+        </h1>
+
+        <div class="hero-art">
+          <div class="absolute left-1/2 top-[13%] w-[66%] max-w-[384px] -translate-x-1/2 md:top-[42px] md:max-w-[350px] lg:top-[22px] lg:max-w-[384px]">
+            <img src="assets/hero-cat-no-pupils.webp" alt="A blue cat with purple horns holding a trident, next to a bucket of fish" width="466" height="450" fetchpriority="high" class="block h-auto w-full">
+            <!-- Pupils follow the cursor (js/main.js). Drawn at their resting place, in the picture's own pixels. -->
+            <svg id="cat-eyes" class="pointer-events-none absolute inset-0 h-full w-full" viewBox="0 0 466 450" aria-hidden="true">
+              <path fill="#8a3f98" d="M177.500 229C179.500 228.200 182.500 229 183.200 231.500C184 234.300 182.300 237.300 179.500 237.800C176.800 238.200 174.700 236.300 174.700 233.600C174.700 231.500 175.700 229.700 177.500 229Z"/>
+              <path fill="#8a3f98" d="M292 224.900C294 224.200 297 224.600 297.600 226.700C298.200 229 297.300 232.200 295.200 233.100C293.200 233.900 290.400 232.900 289.900 230.800C289.400 228.600 290.200 225.600 292 224.900Z"/>
+            </svg>
+          </div>
+          <div aria-hidden="true">
+            <!-- Each heat wave sits inside its particle, so the two float together -->
+            <span class="particle p1"><img src="assets/particle-red.webp" alt="" width="148" height="148"><svg><use href="#wave-red"/></svg><svg class="heat left-[-72%] top-[-16%] md:left-[-67px] md:top-[-14px] rotate-[35deg] text-[#E8637A]"><use href="#heat"/></svg></span>
+            <span class="particle p2"><img src="assets/particle-red.webp" alt="" width="148" height="148"><svg><use href="#wave-red"/></svg><svg class="heat left-[110%] top-[36%] md:left-[82px] md:top-[26px] text-[#E8637A]"><use href="#heat"/></svg></span>
+            <span class="particle p3"><img src="assets/particle-red.webp" alt="" width="148" height="148"><svg><use href="#wave-red"/></svg><svg class="heat left-[-48%] top-[90%] md:left-[-59px] md:top-[57px] -rotate-[35deg] text-[#E8637A]"><use href="#heat"/></svg></span>
+            <span class="particle p4"><img src="assets/particle-blue.webp" alt="" width="148" height="148"><svg><use href="#wave-blue"/></svg><svg class="heat left-[98%] top-[-12%] md:left-[74px] md:top-[-9px] -rotate-[35deg] text-[#6FA5CF]"><use href="#heat"/></svg></span>
+            <span class="particle p5"><img src="assets/particle-blue.webp" alt="" width="148" height="148"><svg><use href="#wave-blue"/></svg><svg class="heat left-[-80%] top-[36%] md:left-[-71px] md:top-[24px] text-[#6FA5CF]"><use href="#heat"/></svg></span>
+            <span class="particle p6"><img src="assets/particle-blue.webp" alt="" width="148" height="148"><svg><use href="#wave-blue"/></svg><svg class="heat left-[94%] top-[78%] md:left-[79px] md:top-[52px] rotate-[35deg] text-[#6FA5CF]"><use href="#heat"/></svg></span>
+          </div>
+        </div>
+
+        <a class="btn mt-5 h-16 w-full max-w-[434px] text-xl max-[359px]:text-lg lg:mt-[30px] lg:h-[86px] lg:text-[26px]" href="{{gameUrl}}"><svg class="h-7 w-7 lg:h-8 lg:w-8" aria-hidden="true"><use href="#play"/></svg>PLAY FREE IN BROWSER</a>
+        <p class="mt-3.5 text-[15px] text-hud lg:text-lg">No download required • Play instantly</p>
+      </section>
+
+      <!-- How to play -->
+      <section id="how-to-play" class="wrap scroll-mt-16 pt-16 lg:scroll-mt-20 lg:pt-20">
+        <h2 class="section-title"><span class="relative">
+          <svg class="absolute right-full top-1/2 mr-5 h-[30px] w-[60px] -translate-y-1/2" viewBox="0 0 60 30" fill="none" stroke="#A9A6D6" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M2 9C7 1 11 1 16 7S25 13 30 7S39 1 44 7S53 13 58 6M2 25C7 17 11 17 16 23S25 29 30 23S39 17 44 23S53 29 58 22"/></svg>HOW TO PLAY</span></h2>
+        <ol class="grid gap-5 md:grid-cols-3 lg:gap-[27px]">
+          <li class="card step">
+            <img src="assets/step-1.webp" alt="A box split in two, with red particles on the left and blue particles on the right" width="369" height="230" loading="lazy">
+            <h3>1. SORT THE PARTICLES</h3>
+            <p>Keep warm red particles on one side and cool blue ones on the other.</p>
+          </li>
+          <li class="card step">
+            <img src="assets/step-2.webp" alt="The cat standing on the box, pulling the orange gate open with a rope as a red particle passes through" width="738" height="460" loading="lazy">
+            <h3>2. OPERATE THE GATE</h3>
+            <p>Open and close the gate at the right moment to let particles through.</p>
+          </li>
+          <li class="card step">
+            <img src="assets/step-3.webp" alt="A fish jumping into an orange bucket full of fish" width="369" height="230" loading="lazy">
+            <h3>3. EARN FISH REWARDS</h3>
+            <p>Sort every particle to fill the bucket and feed the cat.</p>
+          </li>
+        </ol>
+      </section>
+
+      <!-- Features -->
+      <section id="features" class="wrap scroll-mt-16 pb-16 pt-16 lg:scroll-mt-20 lg:pb-[84px] lg:pt-20">
+        <h2 class="section-title">GAME FEATURES</h2>
+        <ul class="grid gap-4 lg:grid-cols-2 lg:gap-7">
+          <li class="card feature">
+            <img src="assets/icon-cat.webp" alt="" width="124" height="130" loading="lazy">
+            <div><h3>Maxwell’s Demon Physics</h3><p>Fun thermodynamics-inspired puzzles.</p></div>
+          </li>
+          <li class="card feature">
+            <img src="assets/icon-levels.webp" alt="" width="121" height="109" loading="lazy">
+            <div><h3>Challenging Levels</h3><p>Difficulty builds from easy to master.</p></div>
+          </li>
+          <li class="card feature feature-media">
+            <div><h3>Play Anywhere</h3><p>Runs in your browser on desktop, tablet and phone.</p></div>
+            <img src="assets/devices.webp" alt="The game running on a phone and a laptop" width="259" height="161" loading="lazy">
+          </li>
+          <li class="card feature">
+            <img src="assets/icon-podium.webp" alt="" width="128" height="110" loading="lazy">
+            <div><h3>Score &amp; Stars</h3><p>Earn up to three stars, then share your score.</p></div>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+
+  <footer id="community" class="border-t-[3px] border-line bg-footer px-6 pb-10 pt-11 text-center">
+    <img src="assets/logo-flat.svg" alt="{{siteName}}" width="1210" height="294" loading="lazy" class="mx-auto h-auto w-[250px] lg:w-[356px]">
+    <p class="mt-2 font-semibold text-deep lg:text-[22px]">MAXWELL’S DEMON PUZZLE GAME</p>
+
+    <ul class="mx-auto mt-5 flex max-w-[300px] flex-wrap justify-center gap-x-7 lg:max-w-none lg:gap-x-9 lg:text-lg">
+      <li><a class="foot-link" href="legal.html">Privacy &amp; Terms</a></li>
+      {{#contactEmail}}
+      <li><a class="foot-link" href="{{contactHref}}">Contact</a></li>
+      {{/contactEmail}}
+    </ul>
+    {{#hasSocial}}
+    <ul class="mt-4 flex justify-center gap-4">
+      {{#social.discord}}
+      <li><a class="social bg-[#5865F2]" href="{{social.discord}}" aria-label="Discord"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg></a></li>
+      {{/social.discord}}
+      {{#social.x}}
+      <li><a class="social bg-black" href="{{social.x}}" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg></a></li>
+      {{/social.x}}
+      {{#social.youtube}}
+      <li><a class="social bg-[#FF0000]" href="{{social.youtube}}" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.070 0 12 0 12s0 3.930.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.930 24 12 24 12s0-3.930-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a></li>
+      {{/social.youtube}}
+      {{#social.github}}
+      <li><a class="social bg-[#24292F]" href="{{social.github}}" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
+      {{/social.github}}
+    </ul>
+    {{/hasSocial}}
+    <p class="mt-6 text-sm text-hud lg:text-[15px]">© {{copyrightName}} • All Rights Reserved</p>
+  </footer>
+</body>
+</html>

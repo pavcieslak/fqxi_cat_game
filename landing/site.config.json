@@ -1,0 +1,26 @@
+{
+  "siteName": "Cat Deamon",
+  "siteUrl": "https://lucmedia.pl/fqxi/landing-page/",
+  "gameUrl": "https://lucmedia.pl/fqxi/",
+  "contactEmail": "",
+  "ownerName": "",
+  "copyrightName": "CAT DEAMON",
+  "legalLastUpdated": "30 December 2026",
+  "ogImage": "assets/og-image.jpg",
+  "xHandle": "",
+  "seo": {
+    "title": "{{siteName}} – Maxwell's Demon Puzzle Game | Play Free",
+    "description": "Sort hot and cold particles, work the gate and feed the cat. A free physics puzzle game inspired by Maxwell's demon. Plays in your browser, no download.",
+    "shareTitle": "{{siteName}} – Maxwell's Demon Puzzle Game",
+    "shareDescription": "Sort the particles, work the gate, feed the cat. Play free in your browser.",
+    "shareImageAlt": "{{siteName}} logo above a blue horned cat holding a trident, next to a bucket of fish",
+    "gameDescription": "A free physics puzzle game inspired by Maxwell's demon. Sort hot and cold particles, work the gate and feed the cat.",
+    "genres": ["Puzzle", "Physics"]
+  },
+  "social": {
+    "discord": "",
+    "x": "",
+    "youtube": "",
+    "github": ""
+  }
+}
