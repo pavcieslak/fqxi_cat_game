@@ -260,7 +260,7 @@
           lb.className = "phys-badge";
           lb.innerHTML = '<span class="phys-badge-label">SCORE</span><span class="phys-badge-num">' + Math.max(0, Math.round(work - costNow())) + "</span>";
           placeBadge(b, lb);
-          setShareLinks(b, "Can you sort hot from cold? Try Maxwell's Cat, a game about Maxwell's demon! #PhysicsGame #MaxwellsDemon", false);
+          setShareLinks(b, GC.loseText || "Can you sort hot from cold? Try Cat Deamon, a game about Maxwell's demon! #PhysicsGame #MaxwellsDemon", false);
         })(0);
         return;
       }
@@ -302,17 +302,29 @@
     var col = body.querySelector(".modern-overlay-buttons");
     if (col) col.insertBefore(badge, col.firstChild); else body.appendChild(badge);
   }
-  function shareUrl() { return SHARE_URL || (location.origin + location.pathname); }
+  var GC = window.GAME_CONFIG || {};   // game-config.js, made from site.config.json
+  function shareUrl() { return GC.shareUrl || SHARE_URL || (location.origin + location.pathname); }
   function shareScore(body, final, stars, lvl) {
     var starTxt = "\u2B50".repeat(stars);
-    setShareLinks(body, "I played Maxwell's Cat and scored " + final + " " + starTxt + " on level " + lvl +
-      "! Can you build a smarter demon? #PhysicsGame #MaxwellsDemon", true);
+    var msg = GC.winText || "I played Cat Deamon and scored {{score}} {{stars}} on level {{level}}! Can you build a smarter demon? #PhysicsGame #MaxwellsDemon";
+    setShareLinks(body, msg.split("{{score}}").join(final).split("{{stars}}").join(starTxt).split("{{level}}").join(lvl), true);
   }
   function setShareLinks(body, msg, copyOnFb) {
     var url = shareUrl(), enc = encodeURIComponent;
     var links = body.querySelectorAll(".popup-share-link");
+    var icons = GC.splashIcons || {}, shares = 0, profiles = 0;
     for (var i = 0; i < links.length; i++) {
       var a = links[i], k = (a.getAttribute("aria-label") || "").toLowerCase();
+      // Each icon is "share", a full profile address, or empty (hidden).
+      var id = k.indexOf("linkedin") >= 0 ? "linkedin" : k.indexOf("facebook") >= 0 ? "facebook" : "x";
+      var set = id in icons ? icons[id] : "share";
+      if (!set) { a.remove(); continue; }
+      if (set !== "share") {
+        a.href = set; profiles++;
+        a.setAttribute("aria-label", "Our " + { x: "X", facebook: "Facebook", linkedin: "LinkedIn" }[id] + " page");
+        continue;
+      }
+      shares++;
       if (k.indexOf(" x") >= 0) a.href = "https://twitter.com/intent/tweet?text=" + enc(msg) + "&url=" + enc(url);
       else if (k.indexOf("linkedin") >= 0) a.href = "https://www.linkedin.com/feed/?shareActive=true&text=" + enc(msg + " " + url);
       else if (k.indexOf("facebook") >= 0) {
@@ -322,6 +334,11 @@
           toast(body, "Score message copied. Paste it into your post!");
         });
       }
+    }
+    var labels = body.querySelectorAll(".popup-share-title, .popup-share-label");
+    for (var j = 0; j < labels.length; j++) {
+      if (!shares && !profiles) labels[j].remove();
+      else if (!shares) labels[j].textContent = "Follow us on Social Media:";
     }
   }
   // The game's own share buttons (menu / HUD) are hard-coded in app.js and the popup template;

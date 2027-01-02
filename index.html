@@ -2,15 +2,16 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-    <title>Maxwell's Cat</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Cat Deamon</title>
+    <!-- BUILD: sharing tags go here. Names, sharing tags and share links come from site.config.json. -->
     <!-- Mobile web app: install to home screen = full screen, landscape (see manifest.webmanifest). -->
     <link rel="manifest" href="/fqxi/manifest.webmanifest">
     <meta name="theme-color" content="#764c8d">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="Maxwell's Cat">
+    <meta name="apple-mobile-web-app-title" content="Cat Deamon">
     <link rel="apple-touch-icon" href="/fqxi/assets/icons/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="192x192" href="/fqxi/assets/icons/icon-192.png">
     <!-- Tailwind classes pre-built into a static file (was the cdn.tailwindcss.com runtime compiler). Rebuild: see docs/performance.md -->
@@ -34,6 +35,7 @@
     <script src="/fqxi/touch-controls.js" data-enabled="true"></script>
     <script src="/fqxi/perf/baked-shadows.js"></script>
     <!-- Physics layer: memory bits, thermometers, pressure arrow, science text. data-enabled="false" turns it off. -->
+    <script src="/fqxi/game-config.js"></script>
     <script src="/fqxi/physics-hud.js" data-enabled="true"></script>
     <link rel="stylesheet" href="/fqxi/physics-hud.css">
     <script type="module" crossorigin src="/fqxi/app.js"></script>

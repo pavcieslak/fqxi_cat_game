@@ -15,9 +15,17 @@
   "type": "module",
   "main": "app.js",
   "scripts": {
+    "build": "node build.mjs",
+    "build:prod": "node build.mjs --prod",
     "test": "node --test",
     "dev": "python3 serve.py",
     "validate:assets": "node scripts/validate-assets.mjs",
     "verify:gameplay": "node scripts/verify-gameplay.mjs"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
   }
 }

@@ -2,7 +2,7 @@
   "siteName": "Cat Deamon",
   "siteUrl": "https://lucmedia.pl/fqxi/landing-page/",
   "gameUrl": "https://lucmedia.pl/fqxi/",
-  "contactEmail": "",
+  "contactEmail": "example@example.com",
   "ownerName": "",
   "copyrightName": "CAT DEAMON",
   "legalLastUpdated": "30 December 2026",
@@ -22,5 +22,17 @@
     "x": "",
     "youtube": "",
     "github": ""
+  },
+  "game": {
+    "title": "{{siteName}}",
+    "description": "Sort particles, manipulate entropy, and feed the cat.",
+    "shareUrl": "",
+    "winText": "I played {{siteName}} and scored {{score}} {{stars}} on level {{level}}! Can you build a smarter demon? #PhysicsGame #MaxwellsDemon",
+    "loseText": "Can you sort hot from cold? Try {{siteName}}, a game about Maxwell's demon! #PhysicsGame #MaxwellsDemon",
+    "splashIcons": {
+      "x": "share",
+      "facebook": "share",
+      "linkedin": "share"
+    }
   }
 }

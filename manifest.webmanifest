@@ -1,6 +1,6 @@
 {
-  "name": "Maxwell's Cat",
-  "short_name": "Maxwell's Cat",
+  "name": "Cat Deamon",
+  "short_name": "Cat Deamon",
   "description": "Sort particles, manipulate entropy, and feed the cat.",
   "start_url": "./",
   "scope": "./",
